@@ -14,6 +14,7 @@ const VALID_FAULT_TYPES = [
 ];
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // ── Static files (landing page + design system) ───────────────────
 app.use(express.static(path.join(__dirname, '..', 'public')));
@@ -31,6 +32,11 @@ app.get('/health', (req, res) => {
 // ── Routes added during the workshop ──────────────────────────────
 //   PATCH /fault-status/:fault_id    (Module 1C  — GitHub arc, facilitator)
 //   GET   /fault-status/:fault_id    (Module 2A  — engineers, Part 1)
+
+// ── GET /report-fault ─────────────────────────────────────────────
+app.get('/report-fault', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'design', 'report-fault.html'));
+});
 
 // ── POST /report-fault ────────────────────────────────────────────
 app.post('/report-fault', (req, res) => {
